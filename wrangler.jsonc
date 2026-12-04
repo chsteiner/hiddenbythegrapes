@@ -1,0 +1,11 @@
+// Staging of the main site on Cloudflare (Workers with static assets only, no script).
+// Every `wrangler deploy` publishes the folder `site/` at an address anyone with the link can read.
+// Without a go-ahead from the band: only `wrangler deploy --dry-run` and `wrangler dev --local`.
+{
+  "name": "hiddenbythegrapes-staging",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "site",
+    "not_found_handling": "404-page"
+  }
+}
