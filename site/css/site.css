@@ -112,7 +112,7 @@ details ul { padding-left: 1.1em; margin-bottom: 16px; }
 
 footer { padding: 34px var(--rand) 40px; font-size: 13px; color: var(--grau); }
 footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 12px; }
-footer a { text-decoration: none; }
+footer li a { text-decoration: none; }
 footer a:hover { color: var(--creme); }
 
 /* wider screens: stage beside the record, about beside press */

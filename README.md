@@ -10,8 +10,10 @@ separate site (archive.hiddenbythegrapes.com).
   - `index.html`: the page. The next show sits in the circle at the top.
   - `rider.html`: technical and hospitality rider with stage plot and input
     list.
+  - `imprint.html`: who runs the site, privacy, credits.
   - `press/`: files for download (promo photo in print size).
-  - `fonts/`: Besley and Space Grotesk (SIL Open Font License), served from
+  - `fonts/`: Besley and Space Grotesk (SIL Open Font License, the two
+    `OFL-*.txt` next to them), served from
     here so the page asks no other server for anything until someone plays
     the video.
 - `wrangler.jsonc`: staging on Cloudflare.
@@ -22,6 +24,8 @@ separate site (archive.hiddenbythegrapes.com).
   it at launch.
 - The link to the archive points at archive.hiddenbythegrapes.com, which
   does not exist until the DNS entry is set.
-- Still missing: factsheet, wordmark as a file, imprint.
+- Still missing: factsheet, wordmark as a file.
+- `imprint.html` says nothing about the host and nothing about a page
+  counter yet.
 
 The promo photo is by Christian Lach (2023).
