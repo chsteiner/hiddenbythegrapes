@@ -7,8 +7,9 @@ separate site (archive.hiddenbythegrapes.com).
 ## What is where
 
 - `site/` is the whole site, plain HTML and CSS, a small script for the
-  page counter (`js/counter.js`) and an inline script in `index.html` that
-  loads the video on click, no build step.
+  page counter (`js/counter.js`), an inline script in `index.html` that
+  loads the video on click and the print button on `rider.html`, no build
+  step.
   - `index.html`: the page. The next show sits in the circle at the top.
   - `rider.html`: technical and hospitality rider with stage plot and input
     list.
