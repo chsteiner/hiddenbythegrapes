@@ -25,7 +25,9 @@ separate site (archive.hiddenbythegrapes.com).
 - The link to the archive points at archive.hiddenbythegrapes.com, which
   does not exist until the DNS entry is set.
 - Still missing: factsheet, wordmark as a file.
-- `imprint.html` says nothing about the host and nothing about a page
-  counter yet.
+- `imprint.html` says nothing about the host yet.
+- `site/js/counter.js` counts page views with GoatCounter, only on
+  hiddenbythegrapes.com and its subdomains, so nothing is counted before
+  the launch.
 
 The promo photo is by Christian Lach (2023).
