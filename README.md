@@ -6,7 +6,8 @@ separate site (archive.hiddenbythegrapes.com).
 
 ## What is where
 
-- `site/` is the whole site, plain HTML and CSS, no build step.
+- `site/` is the whole site, plain HTML and CSS and one small script for
+  the page counter (`js/counter.js`), no build step.
   - `index.html`: the page. The next show sits in the circle at the top.
   - `rider.html`: technical and hospitality rider with stage plot and input
     list.
@@ -14,8 +15,8 @@ separate site (archive.hiddenbythegrapes.com).
   - `press/`: files for download (promo photo in print size).
   - `fonts/`: Besley and Space Grotesk (SIL Open Font License, the two
     `OFL-*.txt` next to them), served from
-    here so the page asks no other server for anything until someone plays
-    the video.
+    here. Apart from the page counter on the live domain, the page asks no
+    other server for anything until someone plays the video.
 - `wrangler.jsonc`: staging on Cloudflare.
 
 ## Before launch
