@@ -14,7 +14,7 @@
 <div class="blatt">
 
 <header class="kopf">
-  <a class="name" href="./">hidden by the grapes</a>
+  <h1 class="name"><a href="index.html">hidden by the grapes</a></h1>
   <nav aria-label="sections">
     <a href="#listen">listen</a>
     <a href="#about">about</a>
@@ -55,7 +55,7 @@
       <li><a href="https://www.youtube.com/@hiddenbythegrapes2020">youtube</a></li>
     </ul>
     <div class="video">
-      <a class="rahmen" href="https://www.youtube.com/watch?v=S7NNI1hJAMU" data-video="S7NNI1hJAMU" aria-label="play the video herz geht auf">
+      <a class="rahmen" href="https://www.youtube.com/watch?v=S7NNI1hJAMU" data-video="S7NNI1hJAMU" data-title="herz geht auf, official video" aria-label="play the video herz geht auf">
         <img src="img/video-herz-geht-auf.jpg" width="960" height="720" alt="" loading="lazy">
       </a>
       <p class="klein">herz geht auf, official video. pressing play loads it from youtube.</p>
@@ -78,7 +78,7 @@
 
   <details>
     <summary>long bio</summary>
-    <p>so far the band has released 4 albums, 1 split 7” and some diy-eps. they have played over 300 shows in europe, as well as 2 us-tours.</p>
+    <p>so far the band has released 5 albums, 1 split 7” and some diy-eps. they have played over 300 shows in europe, as well as 2 us-tours.</p>
     <p>their 5th and most recent lp, entitled OPUS, was released on 15.09.2023. OPUS is the musical story of 4 years and deals with topics as language barriers (“the awful german language”), brexit and its consequences (“hey boris!”), losing faith in mankind (“immer mehr”, “weil ich schon an mir selbst zweifle”) and the usual mellon collie and the infinite sadness (“an denen”).</p>
     <p>the band started in 2006. album no. 6 is in the works.</p>
     <p>hidden by the grapes are and will always be:</p>
@@ -92,7 +92,7 @@
     <summary>deutsch</summary>
     <p>Hidden By The Grapes ist ein Trio aus Graz, Österreich, und besteht aus Christian Steiner (Gesang, Gitarre), Richard Kahlbacher (Bass, Gesang) und Bernhard Jammerbund (Schlagzeug, Gesang, Synth).</p>
     <p>Die Band bezeichnet sich selbst augenzwinkernd als Post-Everything oder Austronoise. Andere sagen, das klinge, als ob sich kraftvoller Post-Punk in den Emo der 90er verlieben würde, ohne seinen besten Kumpel, den Noise, aus den Augen zu verlieren.</p>
-    <p>2006 gegründet, kann die Band auf 4 Studioalben, eine Split 7" und diverse DIY-EPs zurückblicken und hat über 300 Konzerte in Europa und zwei US-Touren gespielt. Nach wie vor Grunge im Herzen und stark im DIY-Ethos verankert, erschien am 15.09.2023 das 5. Album OPUS.</p>
+    <p>2006 gegründet, kann die Band auf 5 Studioalben, eine Split 7" und diverse DIY-EPs zurückblicken und hat über 300 Konzerte in Europa und zwei US-Touren gespielt. Nach wie vor Grunge im Herzen und stark im DIY-Ethos verankert. Das 5. Album OPUS erschien am 15.09.2023.</p>
     <p>OPUS wurde von Herbst 2021 bis Frühling 2022 in der Südsteiermark mit Bernd Heinrauch aufgenommen und gemischt. Das Mastering stammt von Martin Scheer, das Artwork von Gregor Halsmayer aka FAZO666FAZO. Das Album ist als KKD007 auf Kruse Kontrol Digital erschienen.</p>
   </details>
 </section>
@@ -138,13 +138,14 @@ document.querySelectorAll('a[data-video]').forEach(function (a) {
     e.preventDefault();
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1';
-    f.title = 'herz geht auf, official video';
+    f.title = a.dataset.title || 'video';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     var r = document.createElement('div');
     r.className = 'rahmen laeuft';
     r.appendChild(f);
     a.replaceWith(r);
+    f.focus();
   });
 });
 </script>
