@@ -8,7 +8,8 @@ separate site (archive.hiddenbythegrapes.com).
 
 - `site/` is the whole site, plain HTML and CSS, no build step.
   - `index.html`: the page. The next show sits in the circle at the top.
-  - `rider.html`: technical and hospitality rider with input list.
+  - `rider.html`: technical and hospitality rider with stage plot and input
+    list.
   - `press/`: files for download (promo photo in print size).
   - `fonts/`: Besley and Space Grotesk (SIL Open Font License), served from
     here so the page asks no other server for anything until someone plays
@@ -21,6 +22,6 @@ separate site (archive.hiddenbythegrapes.com).
   it at launch.
 - The link to the archive points at archive.hiddenbythegrapes.com, which
   does not exist until the DNS entry is set.
-- Still missing: stage plot, factsheet, wordmark as a file, imprint.
+- Still missing: factsheet, wordmark as a file, imprint.
 
 The promo photo is by Christian Lach (2023).

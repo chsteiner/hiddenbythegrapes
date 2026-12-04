@@ -139,6 +139,12 @@ footer a:hover { color: var(--creme); }
 .rider th, .rider td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
 .rider th { font-weight: 500; color: var(--grau); font-size: 13px; }
 .rider td:first-child { color: var(--grau); width: 2.4em; }
+.plot { margin: 0; max-width: 460px; }
+.plot svg { width: 100%; height: auto; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.plot .rand { stroke: var(--linie); }
+.plot .mik { fill: var(--rot); stroke: none; }
+.plot text { fill: currentColor; stroke: none; font: 500 13px var(--sans); }
+.plot .leise { fill: var(--grau); }
 .drucken { margin-top: 26px; font: inherit; color: inherit; background: var(--flaeche); border: 1px solid var(--linie); padding: 10px 16px; cursor: pointer; }
 .drucken:hover { border-color: var(--creme); }
 
@@ -149,6 +155,8 @@ footer a:hover { color: var(--creme); }
   .name, h2, .klein, .rider th, .rider td:first-child, footer { color: #000; }
   .rider .hinweis { background: none; border-left-color: #000; }
   .rider th, .rider td { border-bottom-color: #999; }
+  .plot .rand { stroke: #999; }
+  .plot .mik, .plot .leise { fill: #000; }
   section { padding-top: 18pt; break-inside: avoid; }
   a { text-decoration: none; }
 }
