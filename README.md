@@ -60,12 +60,13 @@ is committed. Reopen the issue to run it again.
   The token is valid for one year and uses the Claude subscription of
   the person who made it. Without it the run fails and says so in the
   issue.
-- The workflow has never run: it is written from the documentation of
-  `anthropics/claude-code-action` and waits for the secret. Not tried:
-  whether the action works with a token that can only read, the deny
-  rules in `settings`, `--model opus`, whether GitHub accepts
-  `queue: max`, the layout of the artifact after the download, and
-  whether the output of a failed job reaches the job `report`.
+- The workflow has never carried out an issue: it is written from the
+  documentation of `anthropics/claude-code-action` and waits for the
+  secret. Not tried: whether the action works with a token that can
+  only read, the deny rules in `settings`, `--model opus`, whether
+  GitHub lets runs wait with `queue: max` (it accepts the key), the
+  layout of the artifact after the download, and whether the output of
+  a failed job reaches the job `report`.
 
 ## Before launch
 

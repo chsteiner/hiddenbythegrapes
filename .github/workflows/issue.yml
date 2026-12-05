@@ -6,7 +6,8 @@
 # files and writes its answer to _issue/answer.md. It has no shell and no
 # web tools, and the job's token can only read. The folder site/ and the
 # answer go as an artifact to "publish", which runs on a fresh machine from
-# a fresh checkout and is the only job that can write.
+# a fresh checkout and is the only job that can write to the repo. "report"
+# comments in the issue when a run failed or was cancelled.
 # Needs the secret CLAUDE_CODE_OAUTH_TOKEN (README).
 name: issue to site
 
@@ -123,7 +124,7 @@ jobs:
 
       - name: check, commit, answer
         id: finish
-        # the runner context is not available in the env of a job, only in a step
+        # here and not in the env of the job: the runner context is not available there
         env:
           CLAUDE_OUT: ${{ runner.temp }}/claude-out
         run: python3 .github/scripts/issue_steps.py finish
