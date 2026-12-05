@@ -110,6 +110,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       CLAUDE_OUT: ${{ runner.temp }}/claude-out
+    outputs:
+      pushed: ${{ steps.finish.outputs.pushed }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -121,6 +123,7 @@ jobs:
           path: ${{ runner.temp }}/claude-out
 
       - name: check, commit, answer
+        id: finish
         run: python3 .github/scripts/issue_steps.py finish
 
   report:
@@ -134,5 +137,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      PUSHED: ${{ needs.publish.outputs.pushed }}
     steps:
-      - run: gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "The run failed or was cancelled, nothing was changed. Reopen the issue to try again. $RUN"
+      - run: |
+          if [ -n "$PUSHED" ]; then
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "The change is committed ($PUSHED), but the run failed after that. $RUN"
+          else
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "The run failed or was cancelled, nothing was changed. Reopen the issue to try again. $RUN"
+          fi

@@ -45,8 +45,14 @@ is committed. Reopen the issue to run it again.
   can gain text, links, images of the site and plain markup, and what a
   page of the site already had. A refused change is not committed, the
   issue stays open with the reason.
-- Issues are carried out one after the other, in the order GitHub
-  queues them.
+- The check catches mistakes, it is not a wall. A review on 05.12.2026
+  found three ways to get an address of another server past it (a
+  comment sign inside a CSS string, removing one counted string to add
+  another, markup inside the `title` of an inline SVG). They are left
+  open: only the three band members can trigger the workflow, and they
+  can push to this repo anyway.
+- Issues are meant to be carried out one after the other (`queue: max`
+  in the workflow).
 - Tests: `python -m unittest discover -s .github/scripts -p "test_*.py"`.
 - It needs the repo secret `CLAUDE_CODE_OAUTH_TOKEN`: run
   `claude setup-token` and store the token with
@@ -55,7 +61,10 @@ is committed. Reopen the issue to run it again.
   the person who made it. Without it the run fails and says so in the
   issue.
 - The workflow has never run: it is written from the documentation of
-  `anthropics/claude-code-action` and waits for the secret.
+  `anthropics/claude-code-action` and waits for the secret. Not tried:
+  whether the action works with a token that can only read, the deny
+  rules in `settings`, `--model opus`, whether GitHub accepts
+  `queue: max`, and the layout of the artifact after the download.
 
 ## Before launch
 

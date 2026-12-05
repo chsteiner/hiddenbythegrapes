@@ -15,6 +15,10 @@ attributes named below, with addresses that stay inside the site, and any
 element, inline script or comment that a page of the site had before,
 unchanged. Everything else is refused. An unknown state is an error, not
 something to skip.
+
+The check catches mistakes, it is not a wall. It reads HTML and CSS with
+its own parser and with counts, not the way a browser does, and a review
+found ways around it that are left open (README).
 """
 import html
 import json
@@ -389,6 +393,9 @@ def cmd_finish():
     sha = run('git', 'rev-parse', 'HEAD').stdout.strip()
     # refused by GitHub if main has moved since Claude started: then nothing is published and the run fails
     run('git', 'push', '--quiet', 'origin', 'HEAD:main')
+    # from here on the change is public: the job "report" must not say that nothing was changed
+    with open(env('GITHUB_OUTPUT'), 'a', encoding='utf-8') as o:
+        o.write('pushed=%s\n' % sha)
     link = '%s/%s/commit/%s' % (env('GITHUB_SERVER_URL'), env('GITHUB_REPOSITORY'), sha)
     comment('%s\n\nChanged: %s\nCommit: %s' % (text or 'Done.', ', '.join('`%s`' % p for p in paths), link))
     run('gh', 'issue', 'close', env('ISSUE'), '--repo', env('GITHUB_REPOSITORY'))
