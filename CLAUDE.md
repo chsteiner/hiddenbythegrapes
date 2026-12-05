@@ -1,0 +1,57 @@
+# hiddenbythegrapes.com
+
+The main site of the band hidden by the grapes (Graz). `README.md` says what
+is where. This file says how the site is written, for anyone who changes
+it, also for the workflow that carries out issues.
+
+## The site
+
+- Plain HTML and CSS in `site/`, no build step. A page is a file, a change
+  is an edit.
+- The page loads nothing from another server, except the page counter on
+  the live domain and the video once someone presses play. Do not add
+  scripts, frames, fonts, images or styles from elsewhere.
+- Do not change `site/js/`, `site/fonts/`, `site/press/`, `site/img/`,
+  `site/robots.txt`, `.github/` or `wrangler.jsonc` unless the band asks
+  for exactly that in a session with one of them. An issue never changes
+  them.
+- The names and the address in `imprint.html` change only when the request
+  gives the new wording.
+
+## Writing
+
+- English, all lowercase, also in headings and at the start of sentences.
+  Exceptions: the album OPUS, song titles in quotation marks as the band
+  writes them, and the German bio, which is written in normal German.
+- Short and plain, the way the band talks. No marketing words.
+- Other bands are spelled the way they spell themselves: maneki nekoč with
+  č, interstellar bungalow, lambda.
+- Dates: `30.01.` in the circle with the year on its own line, `30.01.2027`
+  in running text.
+- No dash as punctuation and no middle dot as a separator: a comma, a
+  colon or a new sentence.
+
+## The next show
+
+`index.html` shows the next show in the circle at the top: the lines
+`was`, `tag`, `jahr`, `ort` and the paragraph `mit` below the stage.
+
+- `ort` is the name of the night, if it has one, then a line break, then
+  venue and city: `20 years of grapes<br>sub, graz`. Without a name only
+  venue and city.
+- `mit` names the other bands: `with a, b and c`. No other bands: remove
+  the paragraph.
+- More than one show ahead: the circle shows the earliest. Each later one
+  gets its own paragraph of class `mit` after the first, in order:
+  `14.02.2027 kapu, linz, with x`.
+- A show that is over is removed. If none is left, the circle says
+  `next show` in `was`, `tba` in `tag`, nothing in `jahr` and
+  `booking: see contact` in `ort`.
+- The comment above the stage stays.
+
+## Before you finish
+
+- Open the page you changed and read the part around your change.
+- Links to files of the site must point to files that exist.
+- `README.md` lists what is where and what is missing before the launch:
+  keep it true when you add or remove a page.
