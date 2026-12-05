@@ -2,7 +2,7 @@
 # edits the pages, the fixed steps in .github/scripts/issue_steps.py check
 # the change, commit it to main, answer in the issue and close it.
 #
-# Two jobs. In "edit" Claude reads the issue from _issue/issue.md, edits
+# Three jobs. In "edit" Claude reads the issue from _issue/issue.md, edits
 # files and writes its answer to _issue/answer.md. It has no shell and no
 # web tools, and the job's token can only read. The folder site/ and the
 # answer go as an artifact to "publish", which runs on a fresh machine from
@@ -109,7 +109,6 @@ jobs:
       issues: write
     env:
       GH_TOKEN: ${{ github.token }}
-      CLAUDE_OUT: ${{ runner.temp }}/claude-out
     outputs:
       pushed: ${{ steps.finish.outputs.pushed }}
     steps:
@@ -124,6 +123,9 @@ jobs:
 
       - name: check, commit, answer
         id: finish
+        # the runner context is not available in the env of a job, only in a step
+        env:
+          CLAUDE_OUT: ${{ runner.temp }}/claude-out
         run: python3 .github/scripts/issue_steps.py finish
 
   report:
