@@ -18,6 +18,24 @@ it, also for the workflow that carries out issues.
 - The names and the address in `imprint.html` change only when the request
   gives the new wording.
 
+## What an issue can change
+
+The workflow checks every change with an allow list
+(`.github/scripts/issue_steps.py`) and refuses the whole change if one
+part does not pass. Through an issue:
+
+- Only `site/*.html` and `site/css/site.css` change. No file is deleted.
+- A page gains text, plain markup (`p`, `h2`, `ul`, `table`, `a`, `img`
+  and the like) with `class`, `id` and `lang`, links, and images that are
+  already in `site/`. Elements that a page of the site already has can be
+  used again as they are.
+- A page gains no `style` attribute, no comment, no script, no inline SVG
+  and no form. A look that needs CSS goes into a class in `site.css`.
+- The stylesheet gains no new `url(…)`, no `@import` and no backslash.
+
+If the request needs more than that, change nothing and say so in the
+answer.
+
 ## Writing
 
 - English, all lowercase, also in headings and at the start of sentences.

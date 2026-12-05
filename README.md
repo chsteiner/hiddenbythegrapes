@@ -36,12 +36,17 @@ answers in the issue and closes it. Nobody looks at the change before it
 is committed. Reopen the issue to run it again.
 
 - Only people with write access to this repo can trigger it.
-- Claude reads the issue and edits files, without shell, network or
-  GitHub access. `.github/scripts/issue_steps.py` then checks the change
-  and does the rest: an issue can change the pages (`site/*.html`) and
-  `site/css/site.css`, nothing else, and cannot add scripts, frames or
-  anything loaded from another server. A refused change is not
-  committed, the issue stays open with the reason.
+- Claude reads the issue and edits files, without a shell and without
+  web tools, in a job whose token can only read. A second job on a
+  fresh machine takes the folder `site/` from it, and
+  `.github/scripts/issue_steps.py` there checks the change and does the
+  rest. An issue can change the pages (`site/*.html`) and
+  `site/css/site.css`, nothing else. The check is an allow list: a page
+  can gain text, links, images of the site and plain markup, and what a
+  page of the site already had. A refused change is not committed, the
+  issue stays open with the reason.
+- Issues are carried out one after the other, in the order GitHub
+  queues them.
 - Tests: `python -m unittest discover -s .github/scripts -p "test_*.py"`.
 - It needs the repo secret `CLAUDE_CODE_OAUTH_TOKEN`: run
   `claude setup-token` and store the token with

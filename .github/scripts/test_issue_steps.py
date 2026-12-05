@@ -1,11 +1,12 @@
 """Tests for the check in issue_steps.py: what an issue may change and what
-is refused. Each test builds a small site in a temporary git repo, changes
-it and runs check_change().
+is refused. Each test builds a small site twice (before, after), changes
+the second and runs check_change(). The last class runs the check over the
+real site in this repo.
 
 Run: python -m unittest discover -s .github/scripts -p "test_*.py"
 """
 import pathlib
-import subprocess
+import shutil
 import tempfile
 import unittest
 
@@ -20,8 +21,10 @@ PAGE = '''<!doctype html>
 <script src="js/counter.js" defer></script>
 </head>
 <body>
+<!-- next show -->
 <p class="mit">with lambda</p>
 <a href="rider.html">rider</a> <a href="https://example.org/">elsewhere</a>
+<img src="press/a.jpg" alt="">
 <button onclick="window.print()">print</button>
 <script>
 var x = 1;
@@ -29,181 +32,283 @@ var x = 1;
 </body>
 </html>
 '''
+PLAIN_PAGE = PAGE.replace('<script>\nvar x = 1;\n</script>\n', '').replace('<button onclick="window.print()">print</button>\n', '')
 CSS = '@font-face { font-family: "A"; src: url("../fonts/a.woff2"); }\nbody { margin: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'%3E%3C/svg%3E"); }\n'
+OUT = 'https://example.org/a.png'
 
 
-class Check(unittest.TestCase):
+class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.root = pathlib.Path(self.tmp.name)
-        self.write('site/index.html', PAGE)
-        self.write('site/rider.html', PAGE)
-        self.write('site/css/site.css', CSS)
-        self.write('site/js/counter.js', '// counter\n')
-        self.write('README.md', 'readme\n')
-        self.git('init', '-q', '-b', 'main')
-        self.git('add', '-A')
-        self.git('-c', 'user.name=t', '-c', 'user.email=t@example.org', 'commit', '-q', '-m', 'start')
-        self.old_root = issue_steps.ROOT
-        issue_steps.ROOT = self.root
+        self.base = pathlib.Path(self.tmp.name) / 'base'
+        self.work = pathlib.Path(self.tmp.name) / 'work'
+        self.fill()
+        shutil.copytree(self.base, self.work)
+
+    def fill(self):
+        for path, text in (('index.html', PAGE), ('rider.html', PAGE), ('css/site.css', CSS),
+                           ('js/counter.js', '// counter\n'), ('js/other.js', '// other\n'), ('press/a.jpg', 'jpg')):
+            f = self.base / path
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(text.encode('utf-8'))
 
     def tearDown(self):
-        issue_steps.ROOT = self.old_root
         self.tmp.cleanup()
 
-    def git(self, *args):
-        subprocess.run(('git',) + args, cwd=self.root, check=True, capture_output=True)
-
     def write(self, path, text):
-        f = self.root / path
+        f = self.work / path
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(text.encode('utf-8'))
 
     def edit(self, path, old, new):
-        text = (self.root / path).read_bytes().decode('utf-8')
+        text = (self.work / path).read_bytes().decode('utf-8')
         self.assertEqual(text.count(old), 1, 'the test replaces a text that is not there exactly once')
         self.write(path, text.replace(old, new))
 
-    def refused(self, part):
+    def add(self, snippet):
+        self.edit('index.html', '<p class="mit">', snippet + '<p class="mit">')
+
+    def check(self):
+        return issue_steps.check_change(self.work, self.base)
+
+    def refused(self, part=''):
         with self.assertRaises(issue_steps.Refused) as c:
-            issue_steps.check_change()
+            self.check()
         self.assertIn(part, str(c.exception))
 
-    # what goes through
 
+class Passes(Base):
     def test_no_change(self):
-        self.assertEqual(issue_steps.check_change(), [])
+        self.assertEqual(self.check(), [])
 
     def test_text_change(self):
-        self.edit('site/index.html', 'with lambda', 'with maneki nekoč and lambda')
-        self.assertEqual(issue_steps.check_change(), ['site/index.html'])
+        self.edit('index.html', 'with lambda', 'with maneki nekoč &amp; lambda')
+        self.assertEqual(self.check(), ['index.html'])
 
     def test_css_change(self):
-        self.edit('site/css/site.css', 'margin: 0', 'margin: 1px')
-        self.assertEqual(issue_steps.check_change(), ['site/css/site.css'])
+        self.edit('css/site.css', 'margin: 0', 'margin: 1px; color: #fff')
+        self.assertEqual(self.check(), ['css/site.css'])
 
     def test_new_page_with_the_counter(self):
-        self.write('site/factsheet.html', PAGE.replace('<script>\nvar x = 1;\n</script>\n', '').replace(' onclick="window.print()"', ''))
-        self.assertEqual(issue_steps.check_change(), ['site/factsheet.html'])
+        self.write('factsheet.html', PLAIN_PAGE)
+        self.assertEqual(self.check(), ['factsheet.html'])
 
     def test_new_link_to_another_site(self):
-        self.edit('site/index.html', '<a href="rider.html">', '<a href="https://tickets.example.org/x">tickets</a> <a href="rider.html">')
-        self.assertEqual(issue_steps.check_change(), ['site/index.html'])
+        self.add('<a href="https://tickets.example.org/x?a=1&amp;b=2">tickets</a> <a href="mailto:a@example.org">mail</a>')
+        self.assertEqual(self.check(), ['index.html'])
 
-    def test_work_folder_is_ignored(self):
-        self.write('.issue/answer.md', 'done')
-        self.assertEqual(issue_steps.check_change(), [])
+    def test_new_local_image_and_markup(self):
+        self.add('<p class="mit" lang="de">und <b>mehr</b></p><img src="press/a.jpg" srcset="press/a.jpg 2x" alt="a" width="10" height="10" loading="lazy">')
+        self.assertEqual(self.check(), ['index.html'])
 
-    # what is refused
+    def test_element_of_another_page(self):
+        self.write('rider.html', PLAIN_PAGE.replace('</body>', '<button onclick="window.print()">print</button>\n</body>'))
+        self.assertEqual(self.check(), ['rider.html'])
 
+
+class Files(Base):
     def test_script_file(self):
-        self.write('site/js/counter.js', '// other\n')
+        self.write('js/counter.js', '// other\n')
         self.refused('site/js/counter.js was changed')
 
-    def test_file_outside_the_site(self):
-        self.write('README.md', 'other\n')
-        self.refused('README.md was changed')
-
-    def test_workflow(self):
-        self.write('.github/workflows/x.yml', 'on: push\n')
-        self.refused('.github/workflows/x.yml was changed')
-
     def test_new_file_that_is_no_page(self):
-        self.write('site/press/x.svg', '<svg/>')
+        self.write('press/x.svg', '<svg/>')
         self.refused('site/press/x.svg was changed')
 
     def test_page_in_a_subfolder(self):
-        self.write('site/js/x.html', PAGE)
+        self.write('js/x.html', PAGE)
         self.refused('site/js/x.html was changed')
 
     def test_deleted_page(self):
-        (self.root / 'site/rider.html').unlink()
-        self.edit('site/index.html', '<a href="rider.html">rider</a> ', '')
+        (self.work / 'rider.html').unlink()
         self.refused('site/rider.html was deleted')
 
-    def test_new_inline_script(self):
-        self.edit('site/index.html', '</body>', '<script>fetch("https://example.org/" + document.cookie)</script>\n</body>')
-        self.refused('inline script')
-
-    def test_changed_inline_script(self):
-        self.edit('site/index.html', 'var x = 1;', 'var x = 2;')
-        self.refused('inline script')
-
-    def test_new_event_handler(self):
-        self.edit('site/index.html', '<p class="mit">', '<p class="mit" onmouseover="alert(1)">')
-        self.refused('event handler')
-
-    def test_javascript_address(self):
-        self.edit('site/index.html', '<a href="rider.html">', '<a href="javascript:alert(1)">x</a> <a href="rider.html">')
-        self.refused('event handler or script address')
-
-    def test_meta_refresh(self):
-        self.edit('site/index.html', '<title>', '<meta http-equiv="refresh" content="0;url=https://example.org/"><title>')
-        self.refused('event handler')
-
-    def test_image_from_another_server(self):
-        self.edit('site/index.html', '<p class="mit">', '<img src="https://example.org/a.jpg" alt=""><p class="mit">')
-        self.refused('from another server')
-
-    def test_protocol_relative_image(self):
-        self.edit('site/index.html', '<p class="mit">', '<img src="//example.org/a.jpg" alt=""><p class="mit">')
-        self.refused('from another server')
-
-    def test_stylesheet_from_another_server(self):
-        self.edit('site/index.html', '<title>', '<link rel="stylesheet" href="https://example.org/a.css"><title>')
-        self.refused('from another server')
-
-    def test_script_from_another_server(self):
-        self.edit('site/index.html', '<title>', '<script src="https://example.org/a.js"></script><title>')
-        self.refused('from another server')
-
-    def test_new_local_script(self):
-        page = PAGE.replace('<script>\nvar x = 1;\n</script>\n', '').replace(' onclick="window.print()"', '')
-        self.write('site/x.html', page.replace('js/counter.js', 'js/other.js'))
-        self.refused('a new <script>')
-
-    def test_new_frame(self):
-        self.edit('site/index.html', '<p class="mit">', '<iframe src="rider.html"></iframe><p class="mit">')
-        self.refused('a new <iframe>')
-
-    def test_base_tag(self):
-        self.edit('site/index.html', '<title>', '<base href="rider.html"><title>')
-        self.refused('<base>')
-
-    def test_style_attribute_that_loads(self):
-        self.edit('site/index.html', '<p class="mit">', '<p class="mit" style="background:url(https://example.org/a.png)">')
-        self.refused('style would load')
-
-    def test_css_from_another_server(self):
-        self.edit('site/css/site.css', 'margin: 0', 'margin: 0; background: url( "https://example.org/a.png" )')
-        self.refused('site/css/site.css would load')
-
-    def test_css_import(self):
-        self.write('site/css/site.css', '@import "other.css";\n' + CSS)
-        self.refused('site/css/site.css would load')
-
-    def test_link_to_a_missing_file(self):
-        self.edit('site/index.html', '<a href="rider.html">', '<a href="factsheet.html">x</a> <a href="rider.html">')
-        self.refused('points to a file that is not in the site')
-
     def test_token_in_a_page(self):
-        self.edit('site/index.html', 'with lambda', 'with sk-ant-oat01-abcdefghijklmnopqrstuvwxyz')
+        self.edit('index.html', 'with lambda', 'with sk-ant-oat01-abcdefghijklmnopqrstuvwxyz')
         self.refused('access token')
 
     def test_broken_page(self):
-        self.write('site/index.html', '<p>only this</p>\n')
+        self.write('index.html', '<p>only this</p>\n')
         self.refused('not a complete page')
 
     def test_token_in_the_answer(self):
-        self.old_work = issue_steps.WORK
-        issue_steps.WORK = self.root / '.issue'
-        try:
-            self.write('.issue/answer.md', 'here: ghp_abcdefghijklmnopqrstuvwxyz0123456789')
-            self.assertEqual(issue_steps.answer(), ('', True))
-            self.write('.issue/answer.md', 'changed the date.')
-            self.assertEqual(issue_steps.answer(), ('changed the date.', False))
-        finally:
-            issue_steps.WORK = self.old_work
+        self.write('answer.md', 'here: ghp_abcdefghijklmnopqrstuvwxyz0123456789')
+        self.assertEqual(issue_steps.answer(self.work), ('', True))
+        self.write('answer.md', 'changed the date.')
+        self.assertEqual(issue_steps.answer(self.work), ('changed the date.', False))
+
+
+class Pages(Base):
+    def test_new_inline_script(self):
+        self.edit('index.html', '</body>', '<script>fetch("x" + document.cookie)</script>\n</body>')
+        self.refused('inline script')
+
+    def test_changed_inline_script(self):
+        self.edit('index.html', 'var x = 1;', 'var x = 2;')
+        self.refused('inline script')
+
+    def test_new_style_block(self):
+        self.add('<style>p { color: red }</style>')
+        self.refused('inline script or style')
+
+    def test_new_comment(self):
+        self.add('<!-- x -->')
+        self.refused('comment')
+
+    def test_comment_that_ends_early(self):
+        self.add('<!-- next show --!><img src="%s"> -->' % OUT)
+        self.refused()
+
+    def test_new_event_handler(self):
+        self.add('<p class="mit" onmouseover="alert(1)">x</p>')
+        self.refused('<p onmouseover=')
+
+    def test_javascript_address(self):
+        self.add('<a href="javascript:alert(1)">x</a>')
+        self.refused('a link with the address')
+
+    def test_javascript_address_with_a_tab(self):
+        self.add('<a href="java&#9;script:alert(1)">x</a>')
+        self.refused('do not belong in an address')
+
+    def test_data_address(self):
+        self.add('<a href="data:text/html,x">x</a>')
+        self.refused('a link with the address')
+
+    def test_meta_refresh(self):
+        self.edit('index.html', '<title>', '<meta http-equiv="refresh" content="0;url=%s"><title>' % OUT)
+        self.refused('<meta http-equiv=')
+
+    def test_image_from_another_server(self):
+        self.add('<img src="%s" alt="">' % OUT)
+        self.refused('does not point to a file of the site')
+
+    def test_protocol_relative_image(self):
+        self.add('<img src="//example.org/a.jpg" alt="">')
+        self.refused('does not point to a file of the site')
+
+    def test_srcset_from_another_server(self):
+        self.add('<img src="press/a.jpg" srcset="press/a.jpg 1x, %s 2x" alt="">' % OUT)
+        self.refused('does not point to a file of the site')
+
+    def test_stylesheet_from_another_server(self):
+        self.edit('index.html', '<title>', '<link rel="stylesheet" href="https://example.org/a.css"><title>')
+        self.refused('does not point to a file of the site')
+
+    def test_other_local_stylesheet(self):
+        self.edit('index.html', '<title>', '<link rel="stylesheet" href="js/other.js"><title>')
+        self.refused('a new <link>')
+
+    def test_script_from_another_server(self):
+        self.edit('index.html', '<title>', '<script src="https://example.org/a.js"></script><title>')
+        self.refused('does not point to a file of the site')
+
+    def test_new_local_script(self):
+        self.write('x.html', PLAIN_PAGE.replace('js/counter.js', 'js/other.js'))
+        self.refused('a new <script>')
+
+    def test_link_to_a_missing_file(self):
+        self.add('<a href="factsheet.html">x</a>')
+        self.refused('does not point to a file of the site')
+
+    def test_link_out_of_the_site(self):
+        (self.work.parent / 'README.md').write_bytes(b'readme\n')
+        self.add('<a href="../README.md">x</a>')
+        self.refused('does not point to a file of the site')
+
+    def test_attribute_value(self):
+        self.add('<img src="press/a.jpg" alt="" width="100%">')
+        self.refused('has a value that is not allowed')
+
+    def test_duplicate_attribute(self):
+        self.add('<a href="rider.html" href="rider.html">x</a>')
+        self.refused('twice')
+
+    def test_processing_instruction(self):
+        self.add('<?xml version="1.0"?>')
+        self.refused('declaration or processing instruction')
+
+    def test_elements_that_are_never_added(self):
+        for snippet in ('<iframe src="rider.html"></iframe>', '<iframe srcdoc="x"></iframe>', '<base href="rider.html">',
+                        '<video poster="%s"></video>' % OUT, '<input type="image" src="%s">' % OUT,
+                        '<table background="%s"></table>' % OUT, '<form action="%s"></form>' % OUT,
+                        '<a href="#" ping="%s">x</a>' % OUT, '<svg><image href="%s"/></svg>' % OUT,
+                        '<svg><a xlink:href="javascript:alert(1)">x</a></svg>',
+                        '<svg><script xlink:href="data:text/javascript,alert(1)"/></svg>',
+                        '<math><mi xlink:href="%s">x</mi></math>' % OUT, '<object data="%s"></object>' % OUT,
+                        '<embed src="%s">' % OUT, '<audio src="%s"></audio>' % OUT, '<source src="%s">' % OUT,
+                        '<p style="background:url(%s)">x</p>' % OUT, '<p style="background:url(&#104;ttps://example.org/a)">x</p>',
+                        '<p style="background-image:image-set(\'%s\' 1x)">x</p>' % OUT,
+                        '<p class="mit" style="color:red">x</p>', '<a href="rider.html" target="_blank">x</a>',
+                        '<button onclick="alert(1)">x</button>', '<img src="press/a.jpg" onerror="alert(1)">',
+                        '<link rel="preload" href="%s">' % OUT, '<meta name="referrer" content="unsafe-url">'):
+            with self.subTest(snippet=snippet):
+                shutil.rmtree(self.work)
+                shutil.copytree(self.base, self.work)
+                self.add(snippet)
+                self.refused()
+
+
+class Net(unittest.TestCase):
+    """The second net, alone: markup the parser might read as harmless."""
+
+    def setUp(self):
+        self.known = issue_steps.parse(PAGE)
+        self.known.texts = [PAGE]
+        self.tmp = tempfile.TemporaryDirectory()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_net(self):
+        site = pathlib.Path(self.tmp.name)
+        for text, part in (('&lt;svg', '"<svg"'),('&lt;iframe', '"<iframe"'), ('java script:', '"javascript:"'),
+                           ('x url( y', '"url("'), ("a ' onfocus = b", 'event handler'), ('&lt;script', 'two ways'),
+                           ('&lt;!--', 'two ways')):
+            with self.subTest(text=text):
+                new = PAGE.replace('with lambda', text)
+                with self.assertRaises(issue_steps.Refused) as c:
+                    issue_steps.check_page('site/index.html', new, PAGE, self.known, site)
+                self.assertIn(part, str(c.exception))
+
+
+class Stylesheet(Base):
+    def test_css_from_another_server(self):
+        self.edit('css/site.css', 'margin: 0', 'margin: 0; background: url( "%s" )' % OUT)
+        self.refused('a new address in url')
+
+    def test_css_new_local_address(self):
+        self.edit('css/site.css', 'margin: 0', 'margin: 0; background: url(../press/a.jpg)')
+        self.refused('a new address in url')
+
+    def test_css_tricks(self):
+        for rule in ('@import "other.css";', 'p { background: image-set("%s" 1x) }' % OUT,
+                     'p { background: url("\\68 ttps://example.org/a") }', '@\\69mport "https://example.org/a.css";',
+                     'p { background: -webkit-image-set("a.png" 1x) }', 'p { content: "//example.org" }',
+                     'p { width: expression(alert(1)) }', '/* open', 'p { background: URL(%s) }' % OUT):
+            with self.subTest(rule=rule):
+                self.write('css/site.css', CSS + rule + '\n')
+                self.refused()
+
+
+class RealSite(unittest.TestCase):
+    """The pages of this repo pass their own check, and a text change in each goes through."""
+
+    def test_real_site(self):
+        site = pathlib.Path(__file__).resolve().parents[2] / 'site'
+        pages = sorted(f.name for f in site.glob('*.html'))
+        self.assertGreater(len(pages), 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in pages + ['css/site.css']:
+                work = pathlib.Path(tmp) / name.replace('/', '_')
+                shutil.copytree(site, work)
+                with open(work / name, 'ab') as f:
+                    f.write(b'\n<p class="x">maneki neko\xc4\x8d <a href="rider.html">rider</a></p>\n' if name.endswith('.html') else b'\n.x { color: #fff; }\n')
+                self.assertEqual(issue_steps.check_change(work, site), [name])
+            work = pathlib.Path(tmp) / 'new'
+            shutil.copytree(site, work)
+            shutil.copyfile(site / 'factsheet.html', work / 'new-page.html')
+            self.assertEqual(issue_steps.check_change(work, site), ['new-page.html'])
 
 
 if __name__ == '__main__':
