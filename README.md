@@ -14,7 +14,8 @@ separate site (archive.hiddenbythegrapes.com).
   - `rider.html`: technical and hospitality rider with stage plot and input
     list.
   - `imprint.html`: who runs the site, privacy, credits.
-  - `press/`: files for download (promo photo in print size).
+  - `press/`: files for download (promo photo in print size, the wordmark
+    as SVG and PNG in pink, cream and black).
   - `fonts/`: Besley and Space Grotesk (SIL Open Font License, the two
     `OFL-*.txt` next to them), served from
     here. Apart from the page counter on the live domain, the page asks no
@@ -27,7 +28,7 @@ separate site (archive.hiddenbythegrapes.com).
   it at launch.
 - The link to the archive points at archive.hiddenbythegrapes.com, which
   does not exist until the DNS entry is set.
-- Still missing: factsheet, wordmark as a file.
+- Still missing: factsheet.
 - `imprint.html` says nothing about the host yet.
 - `site/js/counter.js` counts page views with GoatCounter, only on
   hiddenbythegrapes.com and its subdomains, so nothing is counted before

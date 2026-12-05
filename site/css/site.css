@@ -100,6 +100,7 @@ details ul { padding-left: 1.1em; margin-bottom: 16px; }
 .liste { list-style: none; padding: 0; border-top: 1px solid var(--linie); max-width: 40em; }
 .liste li { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--linie); }
 .liste span { color: var(--grau); font-size: 13px; text-align: right; align-self: center; }
+.liste span a { display: inline-block; padding: 6px 0; }
 
 .post { margin: 44px var(--rand) 0; padding: 22px 20px; background: var(--petrol); }
 .post p { font-size: 14px; }
