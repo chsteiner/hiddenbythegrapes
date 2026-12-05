@@ -140,6 +140,16 @@ footer a:hover { color: var(--creme); }
 .rider th, .rider td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
 .rider th { font-weight: 500; color: var(--grau); font-size: 13px; }
 .rider td:first-child { color: var(--grau); width: 2.4em; }
+.fakten dl { display: grid; grid-template-columns: 6.5em 1fr; gap: 0 14px; margin-top: 8px; }
+.fakten dt, .fakten dd { padding: 7px 0; border-bottom: 1px solid var(--linie); margin: 0; }
+.fakten dt { color: var(--grau); font-size: 13px; padding-top: 10px; }
+.fakten h2 { margin-top: 34px; }
+.fakten p { margin-top: 8px; }
+.fakten ol { padding-left: 1.6em; }
+.fakten td:first-child { width: 3.4em; }
+.fakten blockquote { margin: 14px 0 0; padding-left: 14px; border-left: 4px solid var(--rot); }
+.fakten blockquote p { font: 400 17px/1.4 var(--serif); margin: 0; }
+.fakten blockquote footer { padding: 4px 0 0; font-size: 13px; color: var(--grau); }
 .plot { margin: 0; max-width: 460px; }
 .plot svg { width: 100%; height: auto; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .plot .rand { stroke: var(--linie); }
@@ -153,9 +163,24 @@ footer a:hover { color: var(--creme); }
   html, body { background: #fff; color: #000; }
   body::before, .kopf nav, .drucken, footer ul, .skip { display: none; }
   body { font-size: 11pt; }
-  .name, h2, .klein, .rider th, .rider td:first-child, footer { color: #000; }
+  .name, h2, .klein, .rider th, .rider td:first-child, .fakten dt, footer { color: #000; }
   .rider .hinweis { background: none; border-left-color: #000; }
-  .rider th, .rider td { border-bottom-color: #999; }
+  .rider th, .rider td, .fakten dt, .fakten dd { border-bottom-color: #999; }
+  .fakten blockquote { border-left-color: #000; margin-top: 7pt; }
+  .fakten { font-size: 9.5pt; max-width: none; }
+  .fakten h1 { font-size: 18pt; }
+  .fakten h2 { margin-top: 12pt; margin-bottom: 4pt; }
+  .fakten h3 { margin: 8pt 0 2pt; font-size: 10.5pt; }
+  .fakten dt, .fakten dd, .fakten th, .fakten td { padding-top: 2.5pt; padding-bottom: 2.5pt; }
+  .fakten dt { font-size: 8.5pt; padding-top: 3.5pt; }
+  .fakten ol { columns: 2; }
+  .fakten li { margin: 1pt 0; }
+  .fakten blockquote p { font-size: 10.5pt; }
+  .fakten blockquote footer { font-size: 8.5pt; padding: 1pt 0 0; }
+  section.fakten { break-inside: auto; }
+  .fakten table { font-size: inherit; break-inside: avoid; }
+  .fakten h2 { break-after: avoid; }
+  .fakten blockquote { break-inside: avoid; }
   .plot .rand { stroke: #999; }
   .plot .mik, .plot .leise { fill: #000; }
   section { padding-top: 18pt; break-inside: avoid; }
