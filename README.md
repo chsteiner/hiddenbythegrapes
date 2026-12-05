@@ -24,6 +24,33 @@ separate site (archive.hiddenbythegrapes.com).
     here. Apart from the page counter on the live domain, the page asks no
     other server for anything until someone plays the video.
 - `wrangler.jsonc`: staging on Cloudflare.
+- `.github/`: the workflow that carries out issues, its script with
+  tests, and the issue forms.
+- `CLAUDE.md`: how the site is written, for anyone who changes it.
+
+## Changing the site through an issue
+
+Open an issue (form "show" for a date, "change" for anything else), and
+the workflow `issue to site` changes the pages, commits to `main`,
+answers in the issue and closes it. Nobody looks at the change before it
+is committed. Reopen the issue to run it again.
+
+- Only people with write access to this repo can trigger it.
+- Claude reads the issue and edits files, without shell, network or
+  GitHub access. `.github/scripts/issue_steps.py` then checks the change
+  and does the rest: an issue can change the pages (`site/*.html`) and
+  `site/css/site.css`, nothing else, and cannot add scripts, frames or
+  anything loaded from another server. A refused change is not
+  committed, the issue stays open with the reason.
+- Tests: `python -m unittest discover -s .github/scripts -p "test_*.py"`.
+- It needs the repo secret `CLAUDE_CODE_OAUTH_TOKEN`: run
+  `claude setup-token` and store the token with
+  `gh secret set CLAUDE_CODE_OAUTH_TOKEN --repo chsteiner/hiddenbythegrapes`.
+  The token is valid for one year and uses the Claude subscription of
+  the person who made it. Without it the run fails and says so in the
+  issue.
+- The workflow has never run: it is written from the documentation of
+  `anthropics/claude-code-action` and waits for the secret.
 
 ## Before launch
 
@@ -32,6 +59,11 @@ separate site (archive.hiddenbythegrapes.com).
 - The link to the archive points at archive.hiddenbythegrapes.com, which
   does not exist until the DNS entry is set.
 - `imprint.html` says nothing about the host yet.
+- A commit of the issue workflow does not start other workflows, and
+  GitHub Pages can only serve the folder `site/` through a workflow:
+  the deploy to Pages has to be a job that the issue workflow calls.
+  Until then an issue changes the repo, not a site: the staging only
+  changes with an upload.
 - `site/js/counter.js` counts page views with GoatCounter, only on
   hiddenbythegrapes.com and its subdomains, so nothing is counted before
   the launch.
