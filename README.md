@@ -8,11 +8,14 @@ separate site (archive.hiddenbythegrapes.com).
 
 - `site/` is the whole site, plain HTML and CSS, a small script for the
   page counter (`js/counter.js`), an inline script in `index.html` that
-  loads the video on click and the print button on `rider.html`, no build
-  step.
+  loads the video on click and the print button on `rider.html` and on
+  the factsheets, no build step.
   - `index.html`: the page. The next show sits in the circle at the top.
   - `rider.html`: technical and hospitality rider with stage plot and input
     list.
+  - `factsheet.html` and `factsheet-de.html`: the band in short, in
+    English and in German (facts, the current album, discography, press
+    quotes, links). They say the same, change both.
   - `imprint.html`: who runs the site, privacy, credits.
   - `press/`: files for download (promo photo in print size, the wordmark
     as SVG and PNG in pink, cream and black).
@@ -28,7 +31,6 @@ separate site (archive.hiddenbythegrapes.com).
   it at launch.
 - The link to the archive points at archive.hiddenbythegrapes.com, which
   does not exist until the DNS entry is set.
-- Still missing: factsheet.
 - `imprint.html` says nothing about the host yet.
 - `site/js/counter.js` counts page views with GoatCounter, only on
   hiddenbythegrapes.com and its subdomains, so nothing is counted before
