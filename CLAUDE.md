@@ -29,9 +29,10 @@ part does not pass. Through an issue:
   and the like) with `class`, `id` and `lang`, links, and images that are
   already in `site/`. Elements that a page of the site already has can be
   used again as they are.
-- Do not write a new `style` attribute, comment, script, inline SVG or
-  form: the check refuses them, unless the element is one a page already
+- Do not write a new `style` attribute, comment, inline script, inline
+  SVG or form: the check refuses them, unless the element is one a page already
   has, unchanged. A look that needs CSS goes into a class in `site.css`.
+  The only script a page can load is `js/counter.js`.
 - Do not add a `url(…)`, an `@import` or a backslash to the stylesheet.
 
 If the request needs more than that, change nothing and say so in the

@@ -64,7 +64,8 @@ is committed. Reopen the issue to run it again.
   `anthropics/claude-code-action` and waits for the secret. Not tried:
   whether the action works with a token that can only read, the deny
   rules in `settings`, `--model opus`, whether GitHub accepts
-  `queue: max`, and the layout of the artifact after the download.
+  `queue: max`, the layout of the artifact after the download, and
+  whether the output of a failed job reaches the job `report`.
 
 ## Before launch
 
