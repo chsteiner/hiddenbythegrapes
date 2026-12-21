@@ -42,7 +42,7 @@ a:hover { text-decoration-color: var(--creme); }
 .kopf { padding: 26px var(--rand) 0; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: baseline; }
 .name { font: 600 13px/1.2 var(--serif); letter-spacing: .42em; color: var(--rosa); white-space: nowrap; text-decoration: none; }
 .name a { text-decoration: none; }
-.kopf nav { display: flex; gap: 18px; font-size: 14px; color: var(--grau); }
+.kopf nav { display: flex; flex-wrap: wrap; gap: 0 13px; font-size: 14px; color: var(--grau); }
 .kopf nav a { text-decoration: none; padding: 4px 0; }
 .kopf nav a:hover { color: var(--creme); }
 
@@ -56,7 +56,10 @@ a:hover { text-decoration-color: var(--creme); }
 .kreis .jahr { font: 600 calc(22 * var(--u))/1 var(--serif); letter-spacing: .3em; margin-left: .3em; }
 .kreis .ort { margin-top: calc(12 * var(--u)); font-size: calc(15 * var(--u)); line-height: 1.35; }
 .fleck { position: absolute; right: calc(22 * var(--u)); bottom: calc(6 * var(--u)); width: calc(54 * var(--u)); height: calc(9 * var(--u)); background: var(--creme); border-radius: 40% 60% 50% 40%; transform: rotate(-3deg); }
-.mit { padding: 14px var(--rand) 0; text-align: center; font-size: 14px; color: var(--grau); }
+.shows { list-style: none; padding: 0; border-top: 1px solid var(--linie); }
+.shows li { display: grid; grid-template-columns: 6.2em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linie); }
+.shows b { font: 600 16px/1.5 var(--serif); }
+.shows small { display: block; color: var(--grau); font-size: 13px; }
 
 /* sections */
 section { padding: 40px var(--rand) 0; }
@@ -67,12 +70,23 @@ h2 { font: 600 14px/1.2 var(--serif); letter-spacing: .34em; color: var(--rosa);
 .platte img { width: 132px; height: 132px; object-fit: cover; }
 .platte .titel { font: 800 30px/1 var(--serif); letter-spacing: .12em; }
 .platte p { font-size: 14px; color: var(--grau); margin-top: 6px; }
+.platte.single { margin-top: 20px; }
+.platte.single .titel { font-size: 21px; line-height: 1.15; letter-spacing: .04em; }
 .dienste { display: flex; gap: 8px; margin-top: 16px; list-style: none; padding: 0; }
 .dienste li { flex: 1; }
 .dienste a { display: block; text-align: center; padding: 12px 0; border: 1px solid var(--linie); background: var(--flaeche); text-decoration: none; font-weight: 500; font-size: 15px; }
 .dienste a:hover { border-color: var(--creme); }
 .dienste li:first-child a { background: var(--rot); border-color: var(--rot); font-weight: 700; }
 .dienste li:first-child a:hover { border-color: var(--creme); }
+
+.mehr { margin-top: 22px; max-width: none; }
+.mehr .releases { list-style: none; padding: 0; margin-bottom: 18px; display: grid; gap: 14px; }
+.releases li { position: relative; min-height: 84px; padding-left: 98px; display: flex; flex-direction: column; justify-content: center; }
+.releases img { position: absolute; left: 0; top: 0; width: 84px; height: 84px; }
+.releases a { text-decoration: none; }
+.releases a:hover b { text-decoration: underline; text-decoration-color: var(--rot); }
+.releases b { font: 800 18px/1.15 var(--serif); letter-spacing: .04em; }
+.releases li p { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: var(--grau); }
 
 .video { margin-top: 24px; }
 .video .rahmen { position: relative; aspect-ratio: 4 / 3; background: #000; display: block; }
@@ -107,11 +121,14 @@ details ul { padding-left: 1.1em; margin-bottom: 16px; }
 .post { margin: 44px var(--rand) 0; padding: 22px 20px; background: var(--petrol); }
 .post p { font-size: 14px; }
 .post a { display: inline-block; font: 600 17px/1.2 var(--serif); margin-top: 6px; overflow-wrap: anywhere; text-decoration-color: var(--creme); }
-.archiv { margin: 12px var(--rand) 0; padding: 18px 20px; border: 1px solid var(--linie); display: flex; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none; }
-.archiv:hover { border-color: var(--creme); }
-.archiv b { font: 600 17px/1.2 var(--serif); display: block; }
-.archiv small { color: var(--grau); font-size: 13px; }
-.archiv span { color: var(--rosa); white-space: nowrap; }
+.archiv { display: block; margin: 12px var(--rand) 0; background: var(--rot); text-decoration: none; }
+.archiv .streifen { display: grid; grid-template-columns: repeat(4, 1fr); }
+.archiv img { width: 100%; filter: grayscale(1) contrast(1.1); mix-blend-mode: luminosity; }
+.archiv .text { padding: 22px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.archiv b { font: 800 34px/1.05 var(--serif); display: block; }
+.archiv small { display: block; margin-top: 6px; font-size: 15px; }
+.archiv span { background: var(--creme); color: var(--papier); font-weight: 700; padding: 11px 16px; white-space: nowrap; }
+.archiv:hover span { background: #fff; }
 
 footer { padding: 34px var(--rand) 40px; font-size: 13px; color: var(--grau); }
 footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 12px; }
@@ -121,14 +138,17 @@ footer a:hover { color: var(--creme); }
 /* wider screens: stage beside the record, about beside press */
 @media (min-width: 860px) {
   :root { --rand: 32px; }
-  .oben { display: grid; grid-template-columns: 460px 1fr; gap: 24px; align-items: start; margin-top: 10px; }
+  .oben { display: grid; grid-template-columns: 460px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 10px; }
   .buehne { margin: 22px 0 0 var(--rand); }
-  .mit { text-align: left; padding-left: calc(var(--rand) + 35px * 460 / 390); }
   .oben section { padding-top: 0; }
+  .oben #shows { padding-top: 34px; }
   .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-  .unten { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 44px var(--rand) 0; }
-  .unten .post, .unten .archiv { margin: 0; }
+  .post { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .post a { margin-top: 0; }
+  .archiv b { font-size: 46px; }
 }
+
+@media (min-width: 1000px) { .releases { grid-template-columns: 1fr 1fr; } }
 
 /* rider */
 .rider { max-width: 46em; padding-bottom: 20px; }

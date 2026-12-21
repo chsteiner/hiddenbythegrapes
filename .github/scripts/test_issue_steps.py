@@ -97,6 +97,10 @@ class Passes(Base):
         self.add('<a href="https://tickets.example.org/x?a=1&amp;b=2">tickets</a> <a href="mailto:a@example.org">mail</a>')
         self.assertEqual(self.check(), ['index.html'])
 
+    def test_link_in_a_new_tab(self):
+        self.add('<a href="https://example.org/" target="_blank" rel="noopener">x</a>')
+        self.assertEqual(self.check(), ['index.html'])
+
     def test_new_local_image_and_markup(self):
         self.add('<p class="mit" lang="de">und <b>mehr</b></p><img src="press/a.jpg" srcset="press/a.jpg 2x" alt="a" width="10" height="10" loading="lazy">')
         self.assertEqual(self.check(), ['index.html'])
@@ -239,7 +243,7 @@ class Pages(Base):
                         '<embed src="%s">' % OUT, '<audio src="%s"></audio>' % OUT, '<source src="%s">' % OUT,
                         '<p style="background:url(%s)">x</p>' % OUT, '<p style="background:url(&#104;ttps://example.org/a)">x</p>',
                         '<p style="background-image:image-set(\'%s\' 1x)">x</p>' % OUT,
-                        '<p class="mit" style="color:red">x</p>', '<a href="rider.html" target="_blank">x</a>',
+                        '<p class="mit" style="color:red">x</p>', '<a href="rider.html" target="_top">x</a>', '<a href="rider.html" rel="opener">x</a>',
                         '<button onclick="alert(1)">x</button>', '<img src="press/a.jpg" onerror="alert(1)">',
                         '<link rel="preload" href="%s">' % OUT, '<meta name="referrer" content="unsafe-url">'):
             with self.subTest(snippet=snippet):

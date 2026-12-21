@@ -54,24 +54,33 @@ answer.
 ## The next show
 
 `index.html` shows the next show in the circle at the top: the lines
-`was`, `tag`, `jahr`, `ort` and the paragraph `mit` below the stage.
+`was`, `tag`, `jahr` and `ort`. The list `shows` below the stage has every show
+ahead, also the one in the circle, earliest first.
 
 - `ort` is the name of the night, if it has one, then a line break, then
   venue and city: `20 years of grapes<br>sub, graz`. Without a name only
   venue and city.
-- `mit` names the other bands: `with a, b and c`. No other bands: remove
-  the paragraph.
-- More than one show ahead: the circle shows the earliest. Each later one
-  gets its own paragraph of class `mit` after the first, in order:
-  `14.02.2027 kapu, linz, with x`.
-- A show that is over is removed. If none is left, the circle says
-  `next show` in `was`, `tba` in `tag`, nothing in `jahr` and
-  `booking: see contact` in `ort`.
+- A line of the list: the date with the year in `b`, then in `p` the name of
+  the night, if it has one, venue and city on one line, then in `small` the
+  other bands: `with a, b and c`. No other bands: no `small`.
+- More than one show ahead: the circle shows the earliest.
+- A show that is over is removed from the list. If none is left, the circle
+  says `next show` in `was`, `tba` in `tag`, nothing in `jahr` and
+  `booking: see contact` in `ort`, and the list has the one line
+  `<li><b>tba</b><p>nothing announced right now</p></li>`.
 - The comment above the stage stays.
+
+## Releases
+
+The section `listen` shows the current album and the latest single. When a
+newer one takes the place of either, the old one moves into the list
+`releases` under "more releases", newest first, with its cover, its date and
+the link to its page on bandcamp.
 
 ## Before you finish
 
 - Open the page you changed and read the part around your change.
 - Links to files of the site must point to files that exist.
+- Links to another site open in a new tab: `target="_blank" rel="noopener"`.
 - `README.md` lists what is where and what is missing before the launch:
   keep it true when you add or remove a page.

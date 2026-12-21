@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        the next show sits in the circle at the top of the page, later ones in the lines below it. fill in what you know. a few minutes after you submit, the answer in this issue says what was done.
+        the next show sits in the circle at the top of the page, all of them in the list below it. fill in what you know. a few minutes after you submit, the answer in this issue says what was done.
   - type: dropdown
     id: what
     attributes:

@@ -10,7 +10,8 @@ separate site (archive.hiddenbythegrapes.com).
   page counter (`js/counter.js`), an inline script in `index.html` that
   loads a video on click and the print button on `rider.html` and on
   the factsheets, no build step.
-  - `index.html`: the page. The next show sits in the circle at the top.
+  - `index.html`: the page. The next show sits in the circle at the top, all
+    shows ahead in the list below it.
   - `rider.html`: technical and hospitality rider with stage plot and input
     list.
   - `factsheet.html` and `factsheet-de.html`: the band in short, in

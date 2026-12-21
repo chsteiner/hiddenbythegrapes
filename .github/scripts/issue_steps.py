@@ -37,7 +37,7 @@ ALLOWED = re.compile(r'^(?:[a-z0-9][a-z0-9-]*\.html|css/site\.css)$')
 # Elements a changed page may gain, and their attributes.
 EVERYWHERE = {'class', 'id', 'lang'}
 TAGS = {
-    'a': {'href', 'hreflang', 'download', 'aria-label'},
+    'a': {'href', 'hreflang', 'download', 'aria-label', 'target', 'rel'},
     'img': {'src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading'},
     'link': {'rel', 'href'},
     'meta': {'charset', 'name', 'content'},
@@ -59,7 +59,7 @@ PLAIN = {
     'hreflang': r'[A-Za-z-]{2,10}', 'width': r'[0-9]{1,5}', 'height': r'[0-9]{1,5}', 'loading': r'lazy|eager',
     'download': r'', 'defer': r'', 'open': r'', 'start': r'[0-9]{1,4}', 'colspan': r'[0-9]{1,2}',
     'rowspan': r'[0-9]{1,2}', 'scope': r'row|col', 'sizes': r'[A-Za-z0-9 (),:.-]*', 'charset': r'[Uu][Tt][Ff]-8',
-    'rel': r'stylesheet',
+    'rel': r'stylesheet|noopener', 'target': r'_blank',
 }
 TEXT = {'alt', 'aria-label', 'content'}   # free text, loads nothing
 CONTROL = re.compile(r'[\x00-\x1f\x7f]')
