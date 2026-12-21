@@ -8,7 +8,10 @@ issue says:
 
   access   the person who triggered the run needs write access to the repo
   fetch    title and body of the issue go to _issue/issue.md for Claude
-  finish   check the changed files, commit, push, comment, close
+  finish   check the changed files, commit, push, comment
+
+Nothing here closes an issue: that is done by hand, by someone from the
+band who has looked at the change.
 
 The check is an allow list. A changed page may contain the tags and
 attributes named below, with addresses that stay inside the site, and any
@@ -74,6 +77,7 @@ CSS_URL = re.compile(r'url\([^)]*\)', re.I)
 CSS_NEVER = ('@import', '-set(', 'expression(', '//', 'url(', '\\', 'http')
 SECRET = re.compile(r'sk-ant-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}')
 ANSWER_MAX = 6000
+OPEN = 'The issue stays open until one of you has looked at the change and closes it.'
 
 
 class Refused(Exception):
@@ -346,6 +350,13 @@ def issue():
     return json.loads(r.stdout)
 
 
+def commit_message(number, title):
+    """The title without the marks of a reference to an issue (#1, GH-1, an address): GitHub closes an issue
+    when a commit on main says "fixes #1"."""
+    plain = re.sub(r'#|/|\bgh-', ' ', title, flags=re.I)
+    return 'Issue #%s: %s\n\nChanged by the workflow "issue to site".\n' % (number, ' '.join(plain.split())[:60])
+
+
 def cmd_access():
     actor, repo = env('GITHUB_ACTOR'), env('GITHUB_REPOSITORY')
     r = run('gh', 'api', 'repos/%s/collaborators/%s/permission' % (repo, actor), '--jq', '.permission', check=False)
@@ -384,8 +395,7 @@ def cmd_finish():
         (root / 'site' / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(out / 'site' / f, root / 'site' / f)
     message = pathlib.Path(env('RUNNER_TEMP')) / 'message.txt'
-    message.write_bytes(('Issue #%s: %s\n\nChanged by the workflow "issue to site".\n' % (
-        env('ISSUE'), ' '.join(issue()['title'].split())[:60])).encode('utf-8'))
+    message.write_bytes(commit_message(env('ISSUE'), issue()['title']).encode('utf-8'))
     run('git', 'add', '--', *paths)
     run('git', '-c', 'user.name=github-actions[bot]',
         '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
@@ -397,8 +407,7 @@ def cmd_finish():
     with open(env('GITHUB_OUTPUT'), 'a', encoding='utf-8') as o:
         o.write('pushed=%s\n' % sha)
     link = '%s/%s/commit/%s' % (env('GITHUB_SERVER_URL'), env('GITHUB_REPOSITORY'), sha)
-    comment('%s\n\nChanged: %s\nCommit: %s' % (text or 'Done.', ', '.join('`%s`' % p for p in paths), link))
-    run('gh', 'issue', 'close', env('ISSUE'), '--repo', env('GITHUB_REPOSITORY'))
+    comment('%s\n\nChanged: %s\nCommit: %s\n\n%s' % (text or 'Done.', ', '.join('`%s`' % p for p in paths), link, OPEN))
     print('committed %s: %s' % (sha, ', '.join(paths)))
 
 

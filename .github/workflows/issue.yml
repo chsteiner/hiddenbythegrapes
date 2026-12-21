@@ -1,6 +1,7 @@
 # An issue changes the site: someone from the band opens an issue, Claude
 # edits the pages, the fixed steps in .github/scripts/issue_steps.py check
-# the change, commit it to main, answer in the issue and close it.
+# the change, commit it to main and answer in the issue. The issue stays
+# open: someone from the band looks at the change and closes it by hand.
 #
 # Three jobs. In "edit" Claude reads the issue from _issue/issue.md, edits
 # files and writes its answer to _issue/answer.md. It has no shell and no
@@ -146,5 +147,5 @@ jobs:
           if [ -n "$PUSHED" ]; then
             gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "The change is committed ($PUSHED), but the run failed after that. $RUN"
           else
-            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "The run failed or was cancelled, nothing was changed. Reopen the issue to try again. $RUN"
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "The run failed or was cancelled, nothing was changed. Close and reopen the issue to try again. $RUN"
           fi

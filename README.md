@@ -33,8 +33,9 @@ separate site (archive.hiddenbythegrapes.com).
 
 Open an issue (form "show" for a date, "change" for anything else), and
 the workflow `issue to site` changes the pages, commits to `main`,
-answers in the issue and closes it. Nobody looks at the change before it
-is committed. Reopen the issue to run it again.
+and answers in the issue. Nobody looks at the change before it is
+committed, so the issue stays open: someone from the band looks at the
+result and closes it by hand. Close and reopen the issue to run it again.
 
 - Only people with write access to this repo can trigger it.
 - Claude reads the issue and edits files, without a shell and without

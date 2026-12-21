@@ -1,14 +1,17 @@
 """Tests for the check in issue_steps.py: what an issue may change and what
 is refused. Each test builds a small site twice (before, after), changes
-the second and runs check_change(). The last class runs the check over the
-real site in this repo.
+the second and runs check_change(). Finish runs the last step with the calls
+to git and gh recorded instead of made. The last class runs the check over
+the real site in this repo.
 
 Run: python -m unittest discover -s .github/scripts -p "test_*.py"
 """
 import pathlib
 import shutil
 import tempfile
+import types
 import unittest
+from unittest import mock
 
 import issue_steps
 
@@ -293,6 +296,47 @@ class Stylesheet(Base):
             with self.subTest(rule=rule):
                 self.write('css/site.css', CSS + rule + '\n')
                 self.refused()
+
+
+class Finish(Base):
+    """The step "finish", with the calls to git and gh recorded instead of made."""
+
+    def finish(self, title):
+        tmp = pathlib.Path(self.tmp.name)
+        root, out, runner = tmp / 'root', tmp / 'out', tmp / 'runner'
+        shutil.copytree(self.base, root / 'site')
+        shutil.copytree(self.work, out / 'site')
+        (out / 'answer.md').write_text('changed the date.', encoding='utf-8')
+        runner.mkdir()
+        calls = []
+
+        def run(*args, check=True):
+            calls.append(args)
+            return types.SimpleNamespace(stdout='abc123\n', stderr='', returncode=0)
+
+        values = {'GITHUB_WORKSPACE': str(root), 'CLAUDE_OUT': str(out), 'RUNNER_TEMP': str(runner), 'ISSUE': '7',
+                  'GITHUB_REPOSITORY': 'a/b', 'GITHUB_OUTPUT': str(runner / 'output'), 'GITHUB_SERVER_URL': 'https://github.com',
+                  'GITHUB_RUN_ID': '1'}
+        with mock.patch.dict('os.environ', values), mock.patch.object(issue_steps, 'run', run), \
+                mock.patch.object(issue_steps, 'issue', lambda: {'title': title, 'body': ''}):
+            issue_steps.cmd_finish()
+        return calls, (runner / 'comment.md').read_text(encoding='utf-8'), (runner / 'message.txt').read_text(encoding='utf-8')
+
+    def test_answers_and_leaves_the_issue_open(self):
+        self.edit('index.html', 'with lambda', 'with x')
+        calls, comment, message = self.finish('show: 14.02.2027')
+        gh = [c[1:3] for c in calls if c[0] == 'gh']
+        self.assertEqual(gh, [('issue', 'comment')])
+        self.assertIn('changed the date.', comment)
+        self.assertIn('stays open', comment)
+        self.assertIn('push', [c[1] for c in calls if c[0] == 'git'])
+        self.assertTrue(message.startswith('Issue #7: show: 14.02.2027\n'))
+
+    def test_title_cannot_close_an_issue(self):
+        for title in ('fixes #3', 'closes a/b#3', 'resolves GH-3', 'fix https://github.com/a/b/issues/3'):
+            with self.subTest(title=title):
+                rest = issue_steps.commit_message('7', title).split('Issue #7:', 1)[1]
+                self.assertNotRegex(rest, r'(?i)#|gh-|/')
 
 
 class RealSite(unittest.TestCase):

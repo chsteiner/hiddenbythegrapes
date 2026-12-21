@@ -18,6 +18,13 @@ it, also for the workflow that carries out issues.
 - The names and the address in `imprint.html` change only when the request
   gives the new wording.
 
+## Issues
+
+Only a person closes an issue, by hand, after looking at the change. The
+workflow and every session answer in the issue and leave it open. No commit
+message and no pull request says `closes #1`, `fixes #1` or `resolves #1`:
+GitHub would close the issue on its own.
+
 ## What an issue can change
 
 The workflow checks every change with an allow list
