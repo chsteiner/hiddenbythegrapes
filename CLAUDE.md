@@ -79,7 +79,8 @@ ahead, also the one in the circle, earliest first.
 
 ## Releases
 
-The section `listen` shows the current album and the latest single. When a
+The section `listen` shows the current album and the latest single, cover
+and title linked to their page on bandcamp once there is one. When a
 newer one takes the place of either, the old one moves into the list
 `releases` under "more releases", newest first, with its cover, its date and
 the link to its page on bandcamp.

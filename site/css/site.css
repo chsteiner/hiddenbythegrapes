@@ -68,6 +68,8 @@ h2 { font: 600 14px/1.2 var(--serif); letter-spacing: .34em; color: var(--rosa);
 
 .platte { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: start; }
 .platte img { width: 132px; height: 132px; object-fit: cover; }
+.platte a { text-decoration: none; }
+.platte .titel a:hover { text-decoration: underline; text-decoration-color: var(--rot); }
 .platte .titel { font: 800 30px/1 var(--serif); letter-spacing: .12em; }
 .platte p { font-size: 14px; color: var(--grau); margin-top: 6px; }
 .platte.single { margin-top: 20px; }
