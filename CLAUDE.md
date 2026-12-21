@@ -60,9 +60,9 @@ ahead, also the one in the circle, earliest first.
 - `ort` is the name of the night, if it has one, then a line break, then
   venue and city: `20 years of grapes<br>sub, graz`. Without a name only
   venue and city.
-- A line of the list: the date with the year in `b`, then in `p` the name of
-  the night, if it has one, venue and city on one line, then in `small` the
-  other bands: `with a, b and c`. No other bands: no `small`.
+- A line of the list, with `small` inside `p`:
+  `<li><b>14.02.2027</b><p>name of the night, kapu, linz<small>with a, b and c</small></p></li>`.
+  No name: only venue and city. No other bands: no `small`.
 - More than one show ahead: the circle shows the earliest.
 - A show that is over is removed from the list. If none is left, the circle
   says `next show` in `was`, `tba` in `tag`, nothing in `jahr` and
