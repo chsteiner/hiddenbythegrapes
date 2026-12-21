@@ -162,9 +162,10 @@ footer a:hover { color: var(--creme); }
 .rider th, .rider td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
 .rider th { font-weight: 500; color: var(--grau); font-size: 13px; }
 .rider td:first-child { color: var(--grau); width: 2.4em; }
-.fakten dl { display: grid; grid-template-columns: 6.5em 1fr; gap: 0 14px; margin-top: 8px; }
+.fakten dl { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 0 14px; margin-top: 8px; }
 .fakten dt, .fakten dd { padding: 7px 0; border-bottom: 1px solid var(--linie); margin: 0; }
 .fakten dt { color: var(--grau); font-size: 13px; padding-top: 10px; }
+.fakten dd { overflow-wrap: anywhere; }
 .fakten h2 { margin-top: 34px; }
 .fakten p { margin-top: 8px; }
 .fakten ol { padding-left: 1.6em; }
