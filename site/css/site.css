@@ -47,6 +47,9 @@ a:hover { text-decoration-color: var(--creme); }
 .kopf nav { display: flex; flex-wrap: wrap; gap: 0 13px; font-size: 14px; color: var(--grau); }
 .kopf nav a { text-decoration: none; padding: 4px 0; }
 .kopf nav a:hover { color: var(--creme); }
+/* with the padding on html, tabbing through the header would move the page: then the sections keep the distance */
+html:has(.kopf :focus-visible) { scroll-padding-top: 0; }
+html:has(.kopf :focus-visible) [id] { scroll-margin-top: var(--kopf); }
 /* smallest phones: the menu stays on one line */
 @media (max-width: 359px) { .kopf nav { gap: 0 8px; font-size: 13px; } }
 
