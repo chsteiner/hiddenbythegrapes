@@ -21,7 +21,7 @@
   --serif: "Besley", Georgia, serif;
   --sans: "Space Grotesk", system-ui, sans-serif;
   --rand: 20px;
-  --kopf: 76px; /* height of the header while it sticks: links to a section stop below it */
+  --kopf: 76px; /* room for the header while it sticks: its height on phones, where it has two lines */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
