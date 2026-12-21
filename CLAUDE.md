@@ -9,7 +9,7 @@ it, also for the workflow that carries out issues.
 - Plain HTML and CSS in `site/`, no build step. A page is a file, a change
   is an edit.
 - The page loads nothing from another server, except the page counter on
-  the live domain and the video once someone presses play. Do not add
+  the live domain and a video once someone presses play. Do not add
   scripts, frames, fonts, images or styles from elsewhere.
 - Do not change `site/js/`, `site/fonts/`, `site/press/`, `site/img/`,
   `site/robots.txt`, `.github/` or `wrangler.jsonc` unless the band asks

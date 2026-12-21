@@ -61,6 +61,12 @@
       </a>
       <p class="klein">herz geht auf, official video. pressing play loads it from youtube.</p>
     </div>
+    <div class="video">
+      <a class="rahmen breit" href="https://www.youtube.com/watch?v=uYOEemH4NHA" data-video="uYOEemH4NHA" data-title="live at the down there sessions" aria-label="play the video live at the down there sessions">
+        <img src="img/video-down-there-sessions.jpg" width="960" height="540" alt="" loading="lazy">
+      </a>
+      <p class="klein">live at the down there sessions. pressing play loads it from youtube.</p>
+    </div>
   </section>
 </div>
 
@@ -106,7 +112,6 @@
     <li><a href="#about">bio</a><span>short, long, deutsch</span></li>
     <li><a href="factsheet.html">factsheet</a><span>web page, prints on a4<br>english, <a href="factsheet-de.html" lang="de" hreflang="de">deutsch</a></span></li>
     <li><a href="rider.html">tech rider &amp; stage plot</a><span>web page, prints on a4</span></li>
-    <li><a href="https://www.youtube.com/watch?v=uYOEemH4NHA">live video</a><span>down there sessions<br>on youtube</span></li>
   </ul>
 </section>
 </div>
@@ -129,13 +134,14 @@
     <li><a href="https://hiddenbythegrapes.bandcamp.com/">bandcamp</a></li>
     <li><a href="https://www.youtube.com/@hiddenbythegrapes2020">youtube</a></li>
     <li><a href="https://open.spotify.com/artist/3j3Dp5HA9j9wotMQMgeny4">spotify</a></li>
+    <li><a href="https://www.facebook.com/hiddenbythegrapes/">facebook</a></li>
   </ul>
   <p>hidden by the grapes, graz. contact: <a href="mailto:hiddenbythegrapes@gmail.com">hiddenbythegrapes@gmail.com</a>. <a href="imprint.html">imprint &amp; privacy</a></p>
 </footer>
 
 </div>
 <script>
-// The video is only requested from YouTube after a click on the still image.
+// A video is only requested from YouTube after a click on its still image.
 document.querySelectorAll('a[data-video]').forEach(function (a) {
   a.addEventListener('click', function (e) {
     e.preventDefault();
@@ -145,7 +151,7 @@ document.querySelectorAll('a[data-video]').forEach(function (a) {
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     var r = document.createElement('div');
-    r.className = 'rahmen laeuft';
+    r.className = a.className + ' laeuft';
     r.appendChild(f);
     a.replaceWith(r);
     f.focus();

@@ -76,6 +76,7 @@ h2 { font: 600 14px/1.2 var(--serif); letter-spacing: .34em; color: var(--rosa);
 
 .video { margin-top: 24px; }
 .video .rahmen { position: relative; aspect-ratio: 4 / 3; background: #000; display: block; }
+.video .rahmen.breit { aspect-ratio: 16 / 9; }
 .video .rahmen img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
 .video .rahmen::after { content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--rot); }
 .video .rahmen::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 50%; margin: -11px 0 0 -6px; border: 11px solid transparent; border-left: 18px solid var(--creme); border-right: 0; }
@@ -119,7 +120,7 @@ footer a:hover { color: var(--creme); }
 /* wider screens: stage beside the record, about beside press */
 @media (min-width: 860px) {
   :root { --rand: 32px; }
-  .oben { display: grid; grid-template-columns: 460px 1fr; gap: 24px; align-items: center; margin-top: 10px; }
+  .oben { display: grid; grid-template-columns: 460px 1fr; gap: 24px; align-items: start; margin-top: 10px; }
   .buehne { margin: 22px 0 0 var(--rand); }
   .mit { text-align: left; padding-left: calc(var(--rand) + 35px * 460 / 390); }
   .oben section { padding-top: 0; }
