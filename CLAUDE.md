@@ -73,7 +73,7 @@ ahead, also the one in the circle, earliest first.
 - More than one show ahead: the circle shows the earliest.
 - A show that is over is removed from the list. If none is left, the circle
   says `next show` in `was`, `tba` in `tag`, nothing in `jahr` and
-  `booking: see contact` in `ort`, and the list has the one line
+  `booking: see below` in `ort`, and the list has the one line
   `<li><b>tba</b><p>nothing announced right now</p></li>`.
 - The comment above the stage stays.
 

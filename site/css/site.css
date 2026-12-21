@@ -45,13 +45,14 @@ a:hover { text-decoration-color: var(--creme); }
 .name { font: 600 13px/1.2 var(--serif); letter-spacing: .42em; color: var(--rosa); white-space: nowrap; text-decoration: none; }
 .name a { text-decoration: none; }
 .kopf nav { display: flex; flex-wrap: wrap; gap: 0 13px; font-size: 14px; color: var(--grau); }
-.kopf nav a { text-decoration: none; padding: 4px 0; }
+.kopf nav a { text-decoration: none; padding: 4px 0; white-space: nowrap; }
 .kopf nav a:hover { color: var(--creme); }
 /* with the padding on html, tabbing through the header would move the page: then the sections keep the distance */
 html:has(.kopf :focus-visible) { scroll-padding-top: 0; }
 html:has(.kopf :focus-visible) [id] { scroll-margin-top: var(--kopf); }
-/* smallest phones: the menu stays on one line */
-@media (max-width: 359px) { .kopf nav { gap: 0 8px; font-size: 13px; } }
+/* small phones: the menu stays on one line */
+@media (max-width: 379px) { .kopf nav { gap: 0 8px; font-size: 13px; } }
+@media (max-width: 339px) { .kopf nav { gap: 0 6px; font-size: 12.5px; } }
 
 /* stage: red rectangle, petrol circle, next show */
 .buehne { --u: calc(min(100vw, 460px) / 390); position: relative; height: calc(430 * var(--u)); width: calc(390 * var(--u)); margin: 14px auto 0; }
@@ -127,10 +128,12 @@ details ul { padding-left: 1.1em; margin-bottom: 16px; }
 .liste span { color: var(--grau); font-size: 13px; text-align: right; align-self: center; }
 .liste span a { display: inline-block; padding: 6px 0; }
 
-.post { margin: 44px var(--rand) 0; padding: 22px 20px; background: var(--petrol); }
+.post { margin-top: 26px; padding: 22px 20px; background: var(--petrol); }
 .post p { font-size: 14px; }
 .post a { display: inline-block; font: 600 17px/1.2 var(--serif); margin-top: 6px; overflow-wrap: anywhere; text-decoration-color: var(--creme); }
-.archiv { display: block; margin: 12px var(--rand) 0; background: var(--rot); text-decoration: none; }
+.merch { margin-top: 22px; }
+@media (max-width: 359px) { .post a { font-size: 14px; } }
+.archiv { display: block; background: var(--rot); text-decoration: none; }
 .archiv .streifen { display: grid; grid-template-columns: repeat(4, 1fr); }
 .archiv img { width: 100%; filter: grayscale(1) contrast(1.1); mix-blend-mode: luminosity; }
 .archiv .text { padding: 22px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
@@ -152,8 +155,6 @@ footer a:hover { color: var(--creme); }
   .oben section { padding-top: 0; }
   .oben #shows { padding-top: 34px; }
   .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-  .post { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-  .post a { margin-top: 0; }
   .archiv b { font-size: 46px; }
 }
 
