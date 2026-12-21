@@ -1,7 +1,7 @@
 # hiddenbythegrapes.com
 
 The main site of hidden by the grapes: where the songs are, a bio, a promo
-photo, a video and the tech rider. The archive for the 20th anniversary is a
+photo, two videos and the tech rider. The archive for the 20th anniversary is a
 separate site (archive.hiddenbythegrapes.com).
 
 ## What is where
