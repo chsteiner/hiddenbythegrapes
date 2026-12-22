@@ -47,7 +47,7 @@ jobs:
       queue: max
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.again.outputs.page_url || steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -82,4 +82,24 @@ jobs:
 
       - name: deploy
         id: deploy
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+
+      # On 22.12.2026 GitHub lost the artifact between two steps of a run: a
+      # second try with an upload of its own, a minute later.
+      - name: wait before the second try
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.deploy.outcome == 'failure'
+        with:
+          name: github-pages-2
+          path: _out
+
+      - name: deploy, second try
+        id: again
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-2
