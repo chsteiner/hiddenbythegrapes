@@ -18,12 +18,14 @@ separate site (archive.hiddenbythegrapes.com).
     English and in German (facts, the current album, discography, press
     quotes, links). They say the same, change both.
   - `imprint.html`: who runs the site, privacy, credits.
-  - `sitemap.xml`: the pages for search engines. A new page needs a line
-    there. The head of every page also carries its address on the live
-    domain and what a shared link shows (`og:` lines, picture
+  - `sitemap.xml`: the pages for search engines. The head of every page
+    except `404.html` also carries its address on the live domain
+    (`canonical`) and what a shared link shows (`og:` lines, picture
     `img/share.jpg`), and `index.html` has a block `ld+json` with the
-    members, the albums and the profiles of the band. A new album goes in
-    there too, by hand, an issue cannot change it.
+    members, the albums and the profiles of the band. An issue cannot
+    change any of this, the check refuses it: leave these lines as they
+    are, and leave them out of a new page (copied, they would point at the
+    page they came from). A new page or a new album is added there by hand.
   - `press/`: files for download (promo photo in print size, the wordmark
     as SVG and PNG in pink, cream and black).
   - `fonts/`: Besley and Space Grotesk (SIL Open Font License, the two
