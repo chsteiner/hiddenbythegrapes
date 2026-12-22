@@ -1,0 +1,83 @@
+# Puts the site on GitHub Pages. Until LAUNCH the folder teaser/ is online,
+# from then on the folder site/ (.github/scripts/pages_pick.sh decides).
+#
+# The launch: the first schedule starts at 23:37 in Graz and waits for
+# midnight. The later ones are there in case GitHub drops or delays it, they
+# put the same site online again. The times are UTC.
+# By hand: Actions, pages, "Run workflow". "teaser" takes the site back.
+# A later run (schedule, push, issue) puts the site online again.
+name: pages
+
+on:
+  schedule:
+    - cron: "37 22 23 12 *"
+    - cron: "41 0 24 12 *"
+    - cron: "43 2 24 12 *"
+    - cron: "47 4 24 12 *"
+  push:
+    branches: [main]
+    paths: ["site/**", "teaser/**", ".github/workflows/pages.yml", ".github/scripts/pages_pick.sh"]
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "auto: teaser before the launch, site after it"
+        type: choice
+        options: [auto, teaser, site]
+        default: auto
+  # called by issue.yml: a commit made with the token of a workflow starts no other workflow
+  workflow_call:
+
+permissions: {}
+
+env:
+  LAUNCH: "2026-12-24T00:00:00+01:00"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: teaser or site
+        id: pick
+        env:
+          WHAT: ${{ inputs.what }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          pick=$(bash .github/scripts/pages_pick.sh)
+          echo "pick=$pick" >> "$GITHUB_OUTPUT"
+          echo "online: $pick" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: put it together
+        env:
+          PICK: ${{ steps.pick.outputs.pick }}
+        run: |
+          cp -r "$PICK" _out
+          if [ "$PICK" = teaser ]; then
+            cp _out/index.html _out/404.html
+          else
+            # site/robots.txt keeps search engines out of the staging, the live site lets them in
+            printf 'User-agent: *\nDisallow:\n' > _out/robots.txt
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _out
+
+      - name: deploy
+        id: deploy
+        uses: actions/deploy-pages@v5

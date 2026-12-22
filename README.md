@@ -24,9 +24,12 @@ separate site (archive.hiddenbythegrapes.com).
     `OFL-*.txt` next to them), served from
     here. Apart from the page counter on the live domain, the page asks no
     other server for anything until someone plays a video.
+- `teaser/`: the one page that is online on the live domain until the
+  launch.
 - `wrangler.jsonc`: staging on Cloudflare.
-- `.github/`: the workflow that carries out issues, its script with
-  tests, and the issue forms.
+- `.github/`: the workflow that puts the site on GitHub Pages, the
+  workflow that carries out issues, their scripts with tests, and the
+  issue forms.
 - `CLAUDE.md`: how the site is written, for anyone who changes it.
 
 ## Changing the site through an issue
@@ -68,18 +71,27 @@ result and closes it by hand. Close and reopen the issue to run it again.
   the job `report`, two issues at the same time (`queue: max`), and
   whether the deny rules in `settings` do anything.
 
+## Online
+
+`.github/workflows/pages.yml` puts the site on GitHub Pages. Until
+24.12.2026, 00:00 in Graz, it puts `teaser/` online, from then on
+`site/`, after every change on `main` and after every issue. The launch
+needs nobody: a schedule starts before midnight and waits, three more
+follow during the night in case GitHub drops the first.
+
+By hand: Actions, `pages`, "Run workflow", with `site` to go online now
+or `teaser` to take the site back. The next run on its own (schedule,
+change, issue) puts the site online again: disable the workflow there if
+the teaser has to stay.
+
+`site/robots.txt` keeps search engines out of the staging. The workflow
+replaces it on the live site.
+
 ## Before launch
 
-- `site/robots.txt` keeps search engines out while this is a staging. Change
-  it at launch.
 - The link to the archive points at archive.hiddenbythegrapes.com, which
   does not exist until the DNS entry is set.
-- `imprint.html` says nothing about the host yet.
-- A commit of the issue workflow does not start other workflows, and
-  GitHub Pages can only serve the folder `site/` through a workflow:
-  the deploy to Pages has to be a job that the issue workflow calls.
-  Until then an issue changes the repo, not a site: the staging only
-  changes with an upload.
+- The staging only changes with an upload, an issue does not change it.
 - `site/js/counter.js` counts page views with GoatCounter, only on
   hiddenbythegrapes.com and its subdomains, so nothing is counted before
   the launch.

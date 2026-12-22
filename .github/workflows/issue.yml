@@ -3,12 +3,14 @@
 # the change, commit it to main and answer in the issue. The issue stays
 # open: someone from the band looks at the change and closes it by hand.
 #
-# Three jobs. In "edit" Claude reads the issue from _issue/issue.md, edits
+# Four jobs. In "edit" Claude reads the issue from _issue/issue.md, edits
 # files and writes its answer to _issue/answer.md. It has no shell and no
 # web tools, and the job's token can only read. The folder site/ and the
 # answer go as an artifact to "publish", which runs on a fresh machine from
 # a fresh checkout and is the only job that can write to the repo. "report"
-# comments in the issue when a run failed or was cancelled.
+# comments in the issue when a run failed or was cancelled. "online" puts the
+# commit on GitHub Pages (pages.yml): a commit made with the token of a
+# workflow starts no other workflow on its own.
 # Needs the secret CLAUDE_CODE_OAUTH_TOKEN (README).
 name: issue to site
 
@@ -130,10 +132,19 @@ jobs:
           CLAUDE_OUT: ${{ runner.temp }}/claude-out
         run: python3 .github/scripts/issue_steps.py finish
 
+  online:
+    needs: publish
+    if: needs.publish.outputs.pushed != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+
   report:
     # Says in the issue when a run did not get through.
-    needs: [edit, publish]
-    if: always() && (contains(fromJSON('["failure", "cancelled"]'), needs.edit.result) || contains(fromJSON('["failure", "cancelled"]'), needs.publish.result))
+    needs: [edit, publish, online]
+    if: always() && (contains(fromJSON('["failure", "cancelled"]'), needs.edit.result) || contains(fromJSON('["failure", "cancelled"]'), needs.publish.result) || contains(fromJSON('["failure", "cancelled"]'), needs.online.result))
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
