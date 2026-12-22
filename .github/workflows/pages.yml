@@ -80,22 +80,26 @@ jobs:
         with:
           path: _out
 
+      # deploy-pages looks for the artifact once, and GitHub may list it only some
+      # seconds after the upload (actions/deploy-pages#451, seen on 22.12.2026)
+      - name: wait until GitHub lists the artifact
+        run: sleep 20
+
       - name: deploy
         id: deploy
         continue-on-error: true
         uses: actions/deploy-pages@v5
 
-      # On 22.12.2026 GitHub lost the artifact between two steps of a run: a
-      # second try with an upload of its own, a minute later.
-      - name: wait before the second try
-        if: steps.deploy.outcome == 'failure'
-        run: sleep 60
-
+      # the second try: an upload of its own, then a longer wait
       - uses: actions/upload-pages-artifact@v5
         if: steps.deploy.outcome == 'failure'
         with:
           name: github-pages-2
           path: _out
+
+      - name: wait longer before the second try
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
 
       - name: deploy, second try
         id: again
