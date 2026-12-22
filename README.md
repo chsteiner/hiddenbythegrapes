@@ -22,10 +22,10 @@ separate site (archive.hiddenbythegrapes.com).
     except `404.html` also carries its address on the live domain
     (`canonical`) and what a shared link shows (`og:` lines, picture
     `img/share.jpg`), and `index.html` has a block `ld+json` with the
-    members, the albums and the profiles of the band. An issue cannot
-    change any of this, the check refuses it: leave these lines as they
-    are, and leave them out of a new page (copied, they would point at the
-    page they came from). A new page or a new album is added there by hand.
+    members, the albums and the profiles of the band. An issue leaves
+    these lines as they are: the check refuses a changed or a new one, but
+    it does not notice a missing one. A new page made by an issue goes
+    without them (copied, they would point at the page they came from). A new page or a new album is added there by hand.
   - `press/`: files for download (promo photo in print size, the wordmark
     as SVG and PNG in pink, cream and black).
   - `fonts/`: Besley and Space Grotesk (SIL Open Font License, the two
