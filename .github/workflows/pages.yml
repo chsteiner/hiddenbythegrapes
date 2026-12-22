@@ -73,7 +73,7 @@ jobs:
             cp _out/index.html _out/404.html
           else
             # site/robots.txt keeps search engines out of the staging, the live site lets them in
-            printf 'User-agent: *\nDisallow:\n' > _out/robots.txt
+            printf 'User-agent: *\nDisallow:\n\nSitemap: https://hiddenbythegrapes.com/sitemap.xml\n' > _out/robots.txt
           fi
 
       - uses: actions/upload-pages-artifact@v5

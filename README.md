@@ -18,6 +18,12 @@ separate site (archive.hiddenbythegrapes.com).
     English and in German (facts, the current album, discography, press
     quotes, links). They say the same, change both.
   - `imprint.html`: who runs the site, privacy, credits.
+  - `sitemap.xml`: the pages for search engines. A new page needs a line
+    there. The head of every page also carries its address on the live
+    domain and what a shared link shows (`og:` lines, picture
+    `img/share.jpg`), and `index.html` has a block `ld+json` with the
+    members, the albums and the profiles of the band. A new album goes in
+    there too, by hand, an issue cannot change it.
   - `press/`: files for download (promo photo in print size, the wordmark
     as SVG and PNG in pink, cream and black).
   - `fonts/`: Besley and Space Grotesk (SIL Open Font License, the two
@@ -85,7 +91,8 @@ change, issue) puts the site online again: disable the workflow there if
 the teaser has to stay.
 
 `site/robots.txt` keeps search engines out of the staging. The workflow
-replaces it on the live site.
+replaces it on the live site with one that lets them in and names the
+sitemap.
 
 ## Before launch
 
