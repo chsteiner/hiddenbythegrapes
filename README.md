@@ -90,7 +90,7 @@ replaces it on the live site.
 ## Before launch
 
 - The link to the archive points at archive.hiddenbythegrapes.com, which
-  does not exist until the DNS entry is set.
+  shows a teaser until the archive opens in the same night.
 - The staging only changes with an upload, an issue does not change it.
 - `site/js/counter.js` counts page views with GoatCounter, only on
   hiddenbythegrapes.com and its subdomains, so nothing is counted before
