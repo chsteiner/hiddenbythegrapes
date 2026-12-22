@@ -43,6 +43,8 @@ jobs:
     concurrency:
       group: pages
       cancel-in-progress: false
+      # without it a waiting run is cancelled as soon as another one arrives
+      queue: max
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
