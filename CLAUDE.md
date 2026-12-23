@@ -22,7 +22,8 @@ it.
 This repo has none, they are in the band's private repo. Only a person
 closes one there, by hand, after looking at the change. No commit message
 and no pull request has close, fix or resolve, in any form, before the
-number of an issue: GitHub would close the issue on its own.
+number of an issue, also not with a repo in front of the number: GitHub
+would close the issue on its own.
 
 ## Writing
 
