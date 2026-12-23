@@ -2,7 +2,7 @@
 
 The main site of the band hidden by the grapes (Graz). `README.md` says what
 is where. This file says how the site is written, for anyone who changes
-it, also for the workflow that carries out issues.
+it.
 
 ## The site
 
@@ -13,37 +13,16 @@ it, also for the workflow that carries out issues.
   scripts, frames, fonts, images or styles from elsewhere.
 - Do not change `site/js/`, `site/fonts/`, `site/press/`, `site/img/`,
   `site/robots.txt`, `.github/` or `wrangler.jsonc` unless the band asks
-  for exactly that in a session with one of them. An issue never changes
-  them.
+  for exactly that.
 - The names and the address in `imprint.html` change only when the request
   gives the new wording.
 
 ## Issues
 
-Only a person closes an issue, by hand, after looking at the change. The
-workflow and every session answer in the issue and leave it open. No commit
-message and no pull request has close, fix or resolve, in any form, before
-the number of an issue: GitHub would close the issue on its own.
-
-## What an issue can change
-
-The workflow checks every change with an allow list
-(`.github/scripts/issue_steps.py`) and refuses the whole change if one
-part does not pass. Through an issue:
-
-- Only `site/*.html` and `site/css/site.css` change. No file is deleted.
-- A page gains text, plain markup (`p`, `h2`, `ul`, `table`, `a`, `img`
-  and the like) with `class`, `id` and `lang`, links, and images that are
-  already in `site/`. Elements that a page of the site already has can be
-  used again as they are.
-- Do not write a new `style` attribute, comment, inline script, inline
-  SVG or form: the check refuses them, unless the element is one a page already
-  has, unchanged. A look that needs CSS goes into a class in `site.css`.
-  The only script a page can load is `js/counter.js`.
-- Do not add a `url(…)`, an `@import` or a backslash to the stylesheet.
-
-If the request needs more than that, change nothing and say so in the
-answer.
+This repo has none, they are in the band's private repo. Only a person
+closes one there, by hand, after looking at the change. No commit message
+and no pull request has close, fix or resolve, in any form, before the
+number of an issue: GitHub would close the issue on its own.
 
 ## Writing
 
